@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will you be my Valentine?</title>
+
+<style>
+body {
+  background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  width: 340px;
+}
+
+h1 {
+  font-size: 22px;
+  margin-bottom: 30px;
+}
+
+.buttons {
+  position: relative;
+  height: 140px;
+}
+
+#yesBtn {
+  background: #ff4d88;
+  color: white;
+  border: none;
+  padding: 15px 45px;
+  border-radius: 40px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#noBtn {
+  background: #ddd;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  position: absolute;
+  left: 200px;
+  top: 50px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>💖 <br> <span id="name">HER_NAME</span>, will you be my Valentine?</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 💕</button>
+    <button id="noBtn">No 😜</button>
+  </div>
+
+  <p style="font-size:12px; color:#999; margin-top:20px;">
+    “No” seems a bit shy 😏
+  </p>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const card = document.getElementById("card");
+
+function moveNoButton() {
+  const x = Math.random() * 260 - 130;
+  const y = Math.random() * 120 - 60;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+// Make NO almost impossible to click 😈
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("mousemove", moveNoButton);
+noBtn.addEventListener("click", moveNoButton);
+
+// YES celebration 🎉
+yesBtn.addEventListener("click", () => {
+  card.innerHTML = `
+    <h1>YAY!!! 🎉💖</h1>
+    <p>You just made me the happiest person 😍</p>
+    <img src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif"
+         style="width:200px; border-radius:15px; margin-top:15px;">
+    <p style="margin-top:20px;">Happy Valentine’s Day ❤️</p>
+  `;
+});
+</script>
+
+</body>
+</html>
